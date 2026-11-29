@@ -1,0 +1,9 @@
+---
+source: crates/nuff_linter/src/rules/nuff/mod.rs
+---
+NUF007 `datetime.date.today` reads the world below the boundary; take its value as a parameter
+ --> ledger.py:5:21
+  |
+4 | def closing_date(today: date | None = None) -> date:
+5 |     return today or date.today()
+  |                     ^^^^^^^^^^

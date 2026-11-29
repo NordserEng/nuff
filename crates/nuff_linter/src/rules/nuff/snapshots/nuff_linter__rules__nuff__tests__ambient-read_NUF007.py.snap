@@ -1,0 +1,37 @@
+---
+source: crates/nuff_linter/src/rules/nuff/mod.rs
+---
+NUF007 `datetime.date.today` reads the world below the boundary; take its value as a parameter
+ --> NUF007.py:9:12
+  |
+8 | def reads_the_date() -> date:
+9 |     return date.today()
+  |            ^^^^^^^^^^
+
+NUF007 `datetime.datetime.now` reads the world below the boundary; take its value as a parameter
+  --> NUF007.py:13:12
+   |
+12 | def reads_the_time() -> datetime:
+13 |     return datetime.now(UTC)
+   |            ^^^^^^^^^^^^
+
+NUF007 `app.platform.time.utc_now` reads the world below the boundary; take its value as a parameter
+  --> NUF007.py:17:12
+   |
+16 | def reads_the_utc_clock() -> datetime:
+17 |     return utc_now()
+   |            ^^^^^^^
+
+NUF007 `app.platform.config.get_settings` reads the world below the boundary; take its value as a parameter
+  --> NUF007.py:21:12
+   |
+20 | def reads_the_settings() -> bool:
+21 |     return get_settings().billing_enabled
+   |            ^^^^^^^^^^^^
+
+NUF007 `time.time` reads the world below the boundary; take its value as a parameter
+  --> NUF007.py:25:12
+   |
+24 | def reads_the_epoch() -> float:
+25 |     return time.time()
+   |            ^^^^^^^^^

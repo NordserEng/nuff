@@ -37,6 +37,15 @@ mod tests {
                 .into_iter()
                 .map(|(table, module)| (table.to_string(), module.to_string()))
                 .collect(),
+                boundary_modules: vec!["app.*.routes".to_string(), "app.platform.time".to_string()],
+                ambient_functions: vec![
+                    "datetime.date.today".to_string(),
+                    "datetime.datetime.now".to_string(),
+                    "time.time".to_string(),
+                    "app.platform.time.utc_now".to_string(),
+                    "app.platform.config.get_settings".to_string(),
+                ],
+                max_decisions: 3,
             },
             ..LinterSettings::for_rule(rule)
         }
@@ -51,6 +60,16 @@ mod tests {
     #[test_case(Rule::ForeignKeyModelNotImported, Path::new("app/books/models.py"))]
     #[test_case(Rule::ForeignKeyModelNotImported, Path::new("NUF004_migration.py"))]
     #[test_case(Rule::ExternalCallInTransaction, Path::new("NUF005.py"))]
+    #[test_case(Rule::DefaultParameterValue, Path::new("NUF006.py"))]
+    #[test_case(Rule::AmbientRead, Path::new("NUF007.py"))]
+    #[test_case(Rule::DefaultParameterValue, Path::new("app/books/routes.py"))]
+    #[test_case(Rule::DefaultParameterValue, Path::new("app/books/services/ledger.py"))]
+    #[test_case(Rule::AmbientRead, Path::new("app/books/routes.py"))]
+    #[test_case(Rule::AmbientRead, Path::new("app/platform/time.py"))]
+    #[test_case(Rule::AmbientRead, Path::new("app/books/services/ledger.py"))]
+    #[test_case(Rule::RouteDatabaseCall, Path::new("NUF008.py"))]
+    #[test_case(Rule::RouteDatabaseCall, Path::new("app/billing/routes.py"))]
+    #[test_case(Rule::TangledFunction, Path::new("NUF009.py"))]
     fn rules(rule_code: Rule, path: &Path) -> Result<()> {
         let snapshot = format!(
             "{}_{}",

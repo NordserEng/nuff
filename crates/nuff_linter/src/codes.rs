@@ -313,6 +313,10 @@ pub fn code_to_rule(linter: Linter, code: &str) -> Option<(RuleStatus, Rule)> {
         (Nuff, "003") => rules::nuff::rules::AlembicDowngrade,
         (Nuff, "004") => rules::nuff::rules::ForeignKeyModelNotImported,
         (Nuff, "005") => rules::nuff::rules::ExternalCallInTransaction,
+        (Nuff, "006") => rules::nuff::rules::DefaultParameterValue,
+        (Nuff, "007") => rules::nuff::rules::AmbientRead,
+        (Nuff, "008") => rules::nuff::rules::RouteDatabaseCall,
+        (Nuff, "009") => rules::nuff::rules::TangledFunction,
     })
 }
 

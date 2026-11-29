@@ -117,6 +117,12 @@ pub(crate) fn expression(expr: &Expr, checker: &Checker) {
             if checker.is_rule_enabled(Rule::BlockingCallOutsideThread) {
                 nuff::rules::blocking_call_outside_thread(checker, call);
             }
+            if checker.is_rule_enabled(Rule::AmbientRead) {
+                nuff::rules::ambient_read(checker, call);
+            }
+            if checker.is_rule_enabled(Rule::RouteDatabaseCall) {
+                nuff::rules::route_database_call(checker, call);
+            }
             if checker.is_rule_enabled(Rule::ForeignKeyModelNotImported) {
                 nuff::rules::foreign_key_model_not_imported(checker, call);
             }

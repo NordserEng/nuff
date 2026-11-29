@@ -16,6 +16,12 @@ pub(crate) fn statement(stmt: &Stmt, checker: &mut Checker) {
             if checker.is_rule_enabled(Rule::ExternalCallInTransaction) {
                 nuff::rules::external_call_in_transaction(checker, function_def);
             }
+            if checker.is_rule_enabled(Rule::DefaultParameterValue) {
+                nuff::rules::default_parameter_value(checker, function_def);
+            }
+            if checker.is_rule_enabled(Rule::TangledFunction) {
+                nuff::rules::tangled_function(checker, function_def);
+            }
             if checker.is_rule_enabled(Rule::AsyncFunctionWithTimeout) {
                 flake8_async::rules::async_function_with_timeout(checker, function_def);
             }

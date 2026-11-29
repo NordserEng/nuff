@@ -877,6 +877,29 @@ pub struct NuffOptions {
         example = r#"foreign-key-modules = { companies = "app.accounts.models" }"#
     )]
     pub foreign_key_modules: Option<FxHashMap<String, String>>,
+
+    /// Modules where the outside world enters, such as routes and their dependencies, as dotted names
+    /// in which `*` stands for one segment. A parameter there may have a default (`NUF006`), and a
+    /// function there may read the world (`NUF007`).
+    #[option(
+        default = r#"[]"#,
+        value_type = "list[str]",
+        example = r#"boundary-modules = ["app.*.routes", "app.main"]"#
+    )]
+    pub boundary_modules: Option<Vec<String>>,
+
+    /// Fully qualified names of functions that read the world, such as the clock or the settings,
+    /// which only a boundary module may call (`NUF007`).
+    #[option(
+        default = r#"[]"#,
+        value_type = "list[str]",
+        example = r#"ambient-functions = ["datetime.date.today", "app.platform.config.get_settings"]"#
+    )]
+    pub ambient_functions: Option<Vec<String>>,
+
+    /// The most decisions a function that touches a name `session` may make (`NUF009`).
+    #[option(default = r#"3"#, value_type = "int", example = r#"max-decisions = 3"#)]
+    pub max_decisions: Option<usize>,
 }
 
 impl NuffOptions {
@@ -885,6 +908,9 @@ impl NuffOptions {
             blocking_functions: self.blocking_functions.unwrap_or_default(),
             external_functions: self.external_functions.unwrap_or_default(),
             foreign_key_modules: self.foreign_key_modules.unwrap_or_default(),
+            boundary_modules: self.boundary_modules.unwrap_or_default(),
+            ambient_functions: self.ambient_functions.unwrap_or_default(),
+            max_decisions: self.max_decisions.unwrap_or(3),
         }
     }
 }
