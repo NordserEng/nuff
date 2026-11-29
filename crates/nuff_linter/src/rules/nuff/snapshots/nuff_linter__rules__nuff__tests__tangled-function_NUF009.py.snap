@@ -1,0 +1,20 @@
+---
+source: crates/nuff_linter/src/rules/nuff/mod.rs
+---
+NUF009 `tangled` touches the session and makes 4 decisions; move them into a rule
+ --> NUF009.py:1:11
+  |
+1 | async def tangled(session: object, rows: list[int], paid: bool) -> int:
+  |           ^^^^^^^
+2 |     if not rows:
+3 |         return 0
+  |
+
+NUF009 `matches` touches the session and makes 4 decisions; move them into a rule
+  --> NUF009.py:32:11
+   |
+32 | async def matches(session: object, kind: str) -> int:
+   |           ^^^^^^^
+33 |     match kind:
+34 |         case "a":
+   |

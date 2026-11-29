@@ -1,0 +1,10 @@
+---
+source: crates/nuff_linter/src/rules/nuff/mod.rs
+---
+NUF006 Parameter `today` has a default; have every caller pass it
+ --> ledger.py:4:39
+  |
+4 | def closing_date(today: date | None = None) -> date:
+  |                                       ^^^^
+5 |     return today or date.today()
+  |

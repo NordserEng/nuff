@@ -1,0 +1,52 @@
+---
+source: crates/nuff_linter/src/rules/nuff/mod.rs
+---
+NUF008 `session.execute` reaches the database from the boundary; call a service instead
+  --> routes.py:11:24
+   |
+ 9 | @router.get("/charges")
+10 | async def charges(session: object = Depends(object)) -> list[object]:
+11 |     return list((await session.execute(select(Charge))).scalars())
+   |                        ^^^^^^^^^^^^^^^
+
+NUF008 `sqlalchemy.select` reaches the database from the boundary; call a service instead
+  --> routes.py:11:40
+   |
+ 9 | @router.get("/charges")
+10 | async def charges(session: object = Depends(object)) -> list[object]:
+11 |     return list((await session.execute(select(Charge))).scalars())
+   |                                        ^^^^^^
+
+NUF008 `session.add` reaches the database from the boundary; call a service instead
+  --> routes.py:16:5
+   |
+14 | @router.post("/charges")
+15 | async def charge(session: object = Depends(object)) -> None:
+16 |     session.add(Charge())
+   |     ^^^^^^^^^^^
+17 |     await session.commit()
+   |
+
+NUF008 `session.commit` reaches the database from the boundary; call a service instead
+  --> routes.py:17:11
+   |
+15 | async def charge(session: object = Depends(object)) -> None:
+16 |     session.add(Charge())
+17 |     await session.commit()
+   |           ^^^^^^^^^^^^^^
+
+NUF008 `session.execute` reaches the database from the boundary; call a service instead
+  --> routes.py:22:11
+   |
+20 | @router.get("/health")
+21 | async def health(session: object = Depends(object)) -> None:
+22 |     await session.execute(text("select 1"))
+   |           ^^^^^^^^^^^^^^^
+
+NUF008 `sqlalchemy.text` reaches the database from the boundary; call a service instead
+  --> routes.py:22:27
+   |
+20 | @router.get("/health")
+21 | async def health(session: object = Depends(object)) -> None:
+22 |     await session.execute(text("select 1"))
+   |                           ^^^^

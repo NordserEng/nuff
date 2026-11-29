@@ -1,0 +1,45 @@
+---
+source: crates/nuff_linter/src/rules/nuff/mod.rs
+---
+NUF006 Parameter `lock` has a default; have every caller pass it
+ --> NUF006.py:9:54
+  |
+9 | def positional_default(session: object, lock: bool = True) -> None: ...
+  |                                                      ^^^^
+
+NUF006 Parameter `today` has a default; have every caller pass it
+  --> NUF006.py:12:56
+   |
+12 | def none_default(company_id: int, today: date | None = None) -> None: ...
+   |                                                        ^^^^
+
+NUF006 Parameter `description` has a default; have every caller pass it
+  --> NUF006.py:15:72
+   |
+15 | def keyword_only_default(session: object, *, description: str | None = None, period: str = "") -> None: ...
+   |                                                                        ^^^^
+
+NUF006 Parameter `period` has a default; have every caller pass it
+  --> NUF006.py:15:92
+   |
+15 | def keyword_only_default(session: object, *, description: str | None = None, period: str = "") -> None: ...
+   |                                                                                            ^^
+
+NUF006 Parameter `limit` has a default; have every caller pass it
+  --> NUF006.py:18:55
+   |
+18 | async def async_default(session: object, limit: int = 100) -> None: ...
+   |                                                       ^^^
+
+NUF006 Parameter `session` has a default; have every caller pass it
+  --> NUF006.py:21:50
+   |
+21 | def dependency_below_the_route(session: object = Depends(object)) -> None: ...
+   |                                                  ^^^^^^^^^^^^^^^
+
+NUF006 Parameter `year` has a default; have every caller pass it
+  --> NUF006.py:25:42
+   |
+24 | class Register:
+25 |     def method_default(self, year: int = 2026) -> None: ...
+   |                                          ^^^^
