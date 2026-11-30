@@ -120,6 +120,9 @@ pub(crate) fn expression(expr: &Expr, checker: &Checker) {
             if checker.is_rule_enabled(Rule::AmbientRead) {
                 nuff::rules::ambient_read(checker, call);
             }
+            if checker.is_rule_enabled(Rule::PatchedOutsideService) {
+                nuff::rules::patched_outside_service(checker, call);
+            }
             if checker.is_rule_enabled(Rule::RouteDatabaseCall) {
                 nuff::rules::route_database_call(checker, call);
             }

@@ -317,6 +317,7 @@ pub fn code_to_rule(linter: Linter, code: &str) -> Option<(RuleStatus, Rule)> {
         (Nuff, "007") => rules::nuff::rules::AmbientRead,
         (Nuff, "008") => rules::nuff::rules::RouteDatabaseCall,
         (Nuff, "009") => rules::nuff::rules::TangledFunction,
+        (Nuff, "010") => rules::nuff::rules::PatchedOutsideService,
     })
 }
 
