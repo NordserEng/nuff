@@ -1,0 +1,37 @@
+---
+source: crates/nuff_linter/src/rules/nuff/mod.rs
+---
+NUF010 `app.accounts.services.brreg.fetch_company` belongs to an outside service; replace the service with a fake instead of patching its client
+ --> NUF010.py:9:5
+  |
+8 | def test_patches_a_function_on_its_client(monkeypatch):
+9 |     monkeypatch.setattr(brreg, "fetch_company", lambda org_number: {})
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+NUF010 `app.accounts.services.brreg._client` belongs to an outside service; replace the service with a fake instead of patching its client
+  --> NUF010.py:13:5
+   |
+12 | def test_patches_the_client_s_transport(monkeypatch):
+13 |     monkeypatch.setattr(brreg, "_client", lambda: httpx.AsyncClient())
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+NUF010 `app.accounts.services.brreg.httpx.get` belongs to an outside service; replace the service with a fake instead of patching its client
+  --> NUF010.py:17:5
+   |
+16 | def test_patches_what_the_client_imported(monkeypatch):
+17 |     monkeypatch.setattr(brreg.httpx, "get", lambda url: None)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+NUF010 `app.billing.services.reminders.create_charge` belongs to an outside service; replace the service with a fake instead of patching its client
+  --> NUF010.py:21:5
+   |
+20 | def test_patches_the_function_where_another_module_imported_it(monkeypatch):
+21 |     monkeypatch.setattr(reminders, "create_charge", lambda amount: None)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+NUF010 `app.billing.services.vipps.stop_agreement` belongs to an outside service; replace the service with a fake instead of patching its client
+  --> NUF010.py:25:5
+   |
+24 | def test_patches_by_dotted_name(monkeypatch):
+25 |     monkeypatch.setattr("app.billing.services.vipps.stop_agreement", lambda agreement_id: None)
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

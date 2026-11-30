@@ -70,6 +70,7 @@ mod tests {
     #[test_case(Rule::RouteDatabaseCall, Path::new("NUF008.py"))]
     #[test_case(Rule::RouteDatabaseCall, Path::new("app/billing/routes.py"))]
     #[test_case(Rule::TangledFunction, Path::new("NUF009.py"))]
+    #[test_case(Rule::PatchedOutsideService, Path::new("NUF010.py"))]
     fn rules(rule_code: Rule, path: &Path) -> Result<()> {
         let snapshot = format!(
             "{}_{}",

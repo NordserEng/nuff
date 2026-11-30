@@ -861,7 +861,8 @@ pub struct NuffOptions {
     pub blocking_functions: Option<Vec<String>>,
 
     /// Fully qualified names of functions that call an outside service, which no function may
-    /// call while its session's transaction is open (`NUF005`).
+    /// call while its session's transaction is open (`NUF005`), and which no test may patch, nor
+    /// anything else in their modules (`NUF010`).
     #[option(
         default = r#"[]"#,
         value_type = "list[str]",
